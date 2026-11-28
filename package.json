@@ -1,0 +1,20 @@
+{
+  "name": "blastabits-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The BlasTaBits website (blastabits.com): static HTML/CSS/JS published to GitHub Pages.",
+  "author": "Phil",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "video": "node tools/video.mjs",
+    "capture": "node tools/capture.mjs",
+    "images": "node tools/images.mjs",
+    "og": "node tools/og.mjs",
+    "assets": "node tools/images.mjs && node tools/og.mjs && node tools/build.mjs",
+    "shots": "node tools/shots.mjs",
+    "publish": "node tools/publish.mjs"
+  }
+}
