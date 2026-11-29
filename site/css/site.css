@@ -283,6 +283,10 @@ footer {
   --b: var(--sky);
   --s: #1d6bb8;
 }
+.btn.discord {
+  --b: #5865f2;
+  --s: #3640b0;
+}
 .btn.violet {
   --b: var(--violet-3);
   --s: #24124a;

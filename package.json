@@ -13,6 +13,7 @@
     "capture": "node tools/capture.mjs",
     "images": "node tools/images.mjs",
     "og": "node tools/og.mjs",
+    "discord": "node tools/discord.mjs",
     "assets": "node tools/images.mjs && node tools/og.mjs && node tools/build.mjs",
     "shots": "node tools/shots.mjs",
     "publish": "node tools/publish.mjs"

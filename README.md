@@ -35,6 +35,7 @@ game checkout at `../blastabits` and the trailer and stills at `E:/film/blastabi
 | `npm run capture -- --base http://127.0.0.1:<port>/blastabits/` | Renders the 14 characters and the blasters + jetpack as transparent cut-outs with the game's own models (needs the game's dev server, below). |
 | `npm run video` | The hero loop (`--hero`) and the 720p trailer (`--trailer`); both when no flag. Takes a few minutes. |
 | `npm run og` | The 1200 × 630 share picture. |
+| `npm run discord` | The Discord server icon into `discord/` (1024 and 512 px PNG + SVG; not published) and a circle-cropped preview in `.shots/`. |
 | `npm run shots` | Screenshots at phone, tablet, laptop and wide into `.shots/`, plus the menu, the lightbox and the 404; reports 404s, console errors, horizontal scroll, the first-load weight and that the trailer plays only on a click. |
 | `npm run publish` | Pushes `site/` to `gh-pages` on `origin` (see below). `-- --dry-run` to see what it would do. |
 
@@ -54,6 +55,13 @@ game checkout at `../blastabits` and the trailer and stills at `E:/film/blastabi
   Which stills go where is the `STILLS` table in `tools/content.mjs`; the hero's cuts are `HERO_CUTS` in
   `tools/video.mjs` (chosen to avoid the trailer's captions).
 - Then `npm run shots` and look at `.shots/`.
+
+### The Discord links
+
+`DISCORD_URL` at the top of `tools/build.mjs` (use a never-expiring invite). While it is empty there are no Discord
+links; set it and `npm run build` adds "Discord" to the top menu and the footer, a "Join the Discord" button to the
+closing Play band and `sameAs` to the page's structured data. Then `npm run publish`. The server icon is
+`discord/icon-1024.png` (`npm run discord` remakes it).
 
 ### The Steam button
 
