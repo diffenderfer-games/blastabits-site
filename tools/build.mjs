@@ -15,7 +15,7 @@ const STUDIO_URL = 'https://diffenderfer.games/';
  * The BlasTaBits Discord server invite (e.g. 'https://discord.gg/abc123'; make it a never-expiring invite). Empty
  * leaves every Discord link off the page; set it, then npm run build and npm run publish.
  */
-const DISCORD_URL = '';
+const DISCORD_URL = 'https://discord.gg/E2ESwEZVq';
 const CANDY = ['#ff4f8b', '#ffd23f', '#8ee03c', '#3fa7ff', '#b87bff'];
 const candy = (i) => CANDY[i % CANDY.length];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
