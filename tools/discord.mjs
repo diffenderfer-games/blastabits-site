@@ -47,15 +47,37 @@ const BITS = [
   [36, 176, 20, -40, 'gold'],
   [146, 172, 22, 35, 'violet'],
 ];
+// Push the outer bits out as far as the circle allows, to leave room for their streaks.
+for (const b of BITS) if (b[1] > 190) b[1] = Math.min(b[1] + 14, 246 - b[2] * 0.72);
 const bits = BITS.map(([a, r, s, rot, c]) => {
   const t = (a * Math.PI) / 180;
   return bit((256 + r * Math.sin(t)).toFixed(1), (256 - r * Math.cos(t)).toFixed(1), s, rot, ...C[c]);
 }).join('');
 
+// Speed streaks from behind the block out towards the bigger bits: tapered, fading out, and stopping well short of
+// the bit so they never touch it.
+const streaks = BITS.filter((b) => b[1] > 190)
+  .map(([a, r, s, , c], i) => {
+    const t = (a * Math.PI) / 180;
+    const ux = Math.sin(t);
+    const uy = -Math.cos(t);
+    const from = 100; // starts under the block, so it seems to come from it
+    const to = r - s * 0.72 - 10;
+    const w = 6 + s * 0.1;
+    const pt = (d, side) => `${(256 + d * ux + side * -uy).toFixed(1)} ${(256 + d * uy + side * ux).toFixed(1)}`;
+    return (
+      `<linearGradient id="st${i}" gradientUnits="userSpaceOnUse" x1="${pt(from, 0).replace(' ', '" y1="')}" x2="${pt(to, 0).replace(' ', '" y2="')}">` +
+      `<stop offset="0" stop-color="${C[c][0]}" stop-opacity="0"/><stop offset="0.45" stop-color="${C[c][0]}" stop-opacity="0.15"/><stop offset="1" stop-color="${C[c][0]}" stop-opacity="0.6"/></linearGradient>` +
+      `<path d="M${pt(from, 0)} L${pt(to, -w / 2)} Q${pt(to + w * 0.7, 0)} ${pt(to, w / 2)} Z" fill="url(#st${i})"/>`
+    );
+  })
+  .join('');
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>${defs}</defs>
 <rect width="512" height="512" fill="url(#night)"/>
 <circle cx="256" cy="256" r="230" fill="url(#halo)"/>
-<g transform="translate(256 262) scale(0.62) translate(-256 -256)">${block}</g>
+${streaks}
+<g transform="translate(256 262) scale(0.58) translate(-256 -256)">${block}</g>
 ${bits}
 </svg>`;
 writeFileSync(join(OUT, 'icon.svg'), svg);

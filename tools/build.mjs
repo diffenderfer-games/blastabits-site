@@ -347,6 +347,19 @@ ${gallery}
   </div>
 </section>
 
+<section class="section" id="history" aria-labelledby="history-title">
+  <div class="wrap">
+    ${head('history', 'History', 'Flinging bits since 2013.', CANDY[3])}
+    <div class="history tray pop">
+      <p>BlasTaBits started in February 2013 as a project by Philip Diffenderfer, first written in Java with LWJGL (the Lightweight Java Game Library).</p>
+      <ol class="timeline">
+        <li style="--c:${CANDY[3]}"><b>February 2013</b><span>The first bits fly, in Java with LWJGL</span></li>
+        <li style="--c:${CANDY[0]}"><b>Today</b><span>A free beta in your browser, with Steam on the way</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="section" aria-label="Play BlasTaBits">
   <div class="wrap">
     <div class="cta-band tray pop">
@@ -370,7 +383,8 @@ ${gallery}
     <p>Made by Phil and family at <a href="${STUDIO_URL}">diffenderfer.games</a>. © <span id="year">${year}</span></p>
     <nav aria-label="More">
       <a href="${PLAY_URL}">Play the beta</a>
-      <a href="#trailer">Trailer</a>${DISCORD_URL ? `
+      <a href="#trailer">Trailer</a>
+      <a href="#history">History</a>${DISCORD_URL ? `
       <a href="${DISCORD_URL}" rel="noopener">Discord</a>` : ''}
       <a href="#top">Back to the top</a>
     </nav>
