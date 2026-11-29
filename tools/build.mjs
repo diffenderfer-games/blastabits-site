@@ -236,7 +236,7 @@ const index = `<!doctype html>
     ${wordmark()}
     <p class="tagline">${esc(C.TAGLINE)}</p>
     <p class="pitch">${esc(C.PITCH)}</p>
-    <div class="ctas">${playButton()}${steamButton()}</div>
+    <div class="ctas">${playButton()}${steamButton()}${discordButton()}</div>
     <ul class="chips" aria-label="At a glance">
       <li class="chip"><b>8</b> online</li>
       <li class="chip"><b>4</b> on one screen</li>
